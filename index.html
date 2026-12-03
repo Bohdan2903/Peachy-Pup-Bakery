@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peachy Pup Bakery</title>
+
+    <meta name="description" content="Peachy Pup Bakery — tasty pastries" />
+    <meta name="author" content="Your Name" />
+
+    <meta property="og:title" content="Peachy Pup Bakery" />
+    <meta property="og:description" content="Tasty pastries, baked daily" />
+    <meta property="og:image" content="https://example.com/og.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&family=Sen:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./fonts.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <!-- SVG-спрайт: иконка описана один раз, дальше переиспользуется через <use>.
+         fill="currentColor" => цветом управляет CSS (color), а не разметка.
+         TODO: заменить моковую иконку на реальные instagram / twitter. -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-facebook" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M6.28669 3C4.46601 3 3 4.46601 3 6.28669V17.7133C3 19.534 4.46601 21 6.28669 21H12.4798V13.9631H10.6191V11.4296H12.4798V9.26512C12.4798 7.56457 13.5792 6.00319 16.1119 6.00319C17.1373 6.00319 17.8956 6.10163 17.8956 6.10163L17.8359 8.46751C17.8359 8.46751 17.0626 8.4602 16.2188 8.4602C15.3054 8.4602 15.159 8.881 15.159 9.57958V11.4296H17.9085L17.7887 13.9631H15.159V21H17.7133C19.534 21 21 19.534 21 17.7133V6.2867C21 4.46602 19.534 3.00002 17.7133 3.00002H6.28667L6.28669 3Z"
+        />
+      </symbol>
+    </svg>
+
+    <!-- ===== HERO (заглушка) =====
+         Нужна, чтобы было видно, как секция ниже на неё наезжает.
+         Подставь сюда свою готовую разметку героя. -->
+    <section class="hero">
+      <div class="hero__inner">
+        <p class="hero__logo">Peachy Pup<br />Bakery</p>
+        <h1 class="hero__title">Tasty pastries</h1>
+        <p class="hero__text">
+          Lorem Ipsum is simply dummy text of the printing and typesetting
+          industry. Lorem Ipsum has been the industry's standard dummy text ever
+          since the
+        </p>
+        <a href="#contact-us">
+          <button class="btn" type="button">See more</button>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== HOW WE WORK ===== -->
+    <section class="work">
+      <!-- Полоса наложения: уезжает наверх на --overlap.
+           Фона у неё НЕТ — поэтому справа от белого блока
+           просвечивает герой, как в макете. -->
+      <div class="work__strip">
+        <div class="work__strip-pattern">
+          <ul class="work__social">
+            <li>
+              <a class="work__social-link" target="_blank" href="#" aria-label="Facebook">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-facebook" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="work__social-link" href="#" aria-label="Instagram">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-facebook" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="work__social-link" href="#" aria-label="Twitter">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-facebook" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <p class="work__phone">
+          <span class="work__phone-label">Telephone:</span>
+          <a href="tel:+380000000000">+380 000 00 00</a>
+        </p>
+      </div>
+
+      <!-- Основная часть: оранжевая, с паттерн-колонкой на ::before -->
+      <div class="work__body">
+        <div class="work__top">
+          <div class="work__intro">
+            <p>
+              Lorem Ipsum is simply dummy text of the printing and typesetting
+              industry. Lorem Ipsum has been the industry's standard dummy text
+              ever since the
+            </p>
+          </div>
+
+          <div class="work__main">
+            <h2 class="work__title">How we work</h2>
+          </div>
+        </div>
+
+        <!-- TODO: вставить внутрь <li> реальные <img> -->
+        <ul class="work__gallery">
+          <li class="work__gallery-item">1</li>
+          <li class="work__gallery-item">2</li>
+          <li class="work__gallery-item">3</li>
+          <li class="work__gallery-item">4</li>
+        </ul>
+
+        <div class="work__cta">
+          <button class="btn" type="button">Contact us</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-3">
+      <div class="left-side">
+        <div class="content">
+          <h2>About us</h2>
+          <p>
+            Lorem Ipsum is simply dummy text of the printing and typesetting
+            industry. Lorem Ipsum has been the industry's standard dummy text
+            ever since the 1500s, when an unknown printer took a galley of type
+            and scrambled it to make a type specimen book. It has survived not
+            only five centuries, but also the leap into electronic typesetting,
+            remaining essentially unchanged. It was popularised in the 1960s
+            with the release of Letraset sheets containing Lorem Ipsum passages,
+            and more recently with desktop publishing software like Aldus
+            PageMaker including versions of Lorem Ipsum.
+          </p>
+          <button>Contact us</button>
+        </div>
+      </div>
+      <div class="right-side">
+        <img src="./img/baker-portrait.jpg" alt="baker" />
+      </div>
+    </section>
+
+    <section id="contact-us" class="contact-us">
+      <h2>contact-us</h2>
+    </section>
+  </body>
+</html>

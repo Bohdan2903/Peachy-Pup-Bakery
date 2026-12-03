@@ -1,0 +1,450 @@
+/* ==========================================================================
+   TOKENS  (значения сняты с макета, кадр 1920px)
+   ========================================================================== */
+:root {
+  --color-orange: #c98a40;
+  --color-white: #fff;
+  --color-text: #3a3a3a;
+  --color-accent: #fdc300;
+
+  /* Контентный контейнер: 1220px по центру => боковой отступ 350px на 1920 */
+  --container: 1220px;
+  --gutter: max(24px, calc((100vw - var(--container)) / 2));
+
+  /* Паттерн-панель: 690px (правая у героя, левая у .work) */
+  --pattern-w: 690px;
+
+  /* Белый блок наложения внутри зоны overlap — он УЖЕ колонки: 450px */
+  --strip-w: 450px;
+
+  /* Высота зоны наложения: насколько .work заезжает на .hero */
+  --overlap: 200px;
+
+  --hero-h: 860px;
+
+  /* Паттерн рисуем в натуральную величину и тайлим.
+     cover растягивал SVG 689x840 на всю панель и увеличивал его в разы. */
+  --pattern-img: url("./img/patter.svg");
+  --pattern-size: 689px 840px;
+}
+
+/* ==========================================================================
+   RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-orange);
+}
+
+h1,
+h2 {
+  font-family: "Sen", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 74px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  font-size: 144px;
+  line-height: 1;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 15px 44px;
+  color: var(--color-text);
+  background: var(--color-accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   HERO  (заглушка — подставь свою разметку)
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: var(--hero-h);
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+/* Паттерн-панель справа, ширина 690px */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--pattern-w);
+  background-color: var(--color-white);
+  background-image: var(--pattern-img);
+  background-size: var(--pattern-size);
+  background-repeat: repeat;
+  z-index: 0;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  padding: 45px var(--gutter) 0;
+}
+
+.hero__logo {
+  font-family: "Sen", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 200px;
+}
+
+.hero__text {
+  max-width: 580px;
+  font-weight: 600;
+  margin: 26px 0 32px;
+}
+
+/* ==========================================================================
+   WORK — "How we work"
+   --------------------------------------------------------------------------
+   Без гридов. Два блока:
+     .work__strip — полоса наложения, уезжает наверх через margin-top.
+                    Фона нет => справа просвечивает герой.
+     .work__body  — оранжевая часть, паттерн-колонка на ::before.
+   ========================================================================== */
+.work {
+  position: relative;
+  z-index: 1; /* кладём поверх .hero */
+}
+
+/* --- полоса наложения --- */
+.work__strip {
+  display: flex;
+  align-items: flex-end;
+
+  height: var(--overlap);
+  margin-top: calc(-1 * var(--overlap)); /* единственный минус во всём файле */
+}
+
+/* Белый блок наложения — он УЖЕ паттерн-колонки ниже: 450 против 690 */
+.work__strip-pattern {
+  flex: none;
+  width: var(--strip-w);
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 46px;
+
+  background-color: var(--color-white);
+  background-image: var(--pattern-img);
+  background-position: left top;
+  background-size: var(--pattern-size);
+  background-repeat: repeat;
+}
+
+.work__social {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--color-orange);
+}
+
+.work__social-link:hover,
+.work__social-link:focus-visible {
+  opacity: 0.7;
+}
+
+.work__phone {
+  padding: 0 0 38px 24px;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--color-white);
+}
+
+.work__phone-label {
+  font-weight: 700;
+  margin-right: 18px;
+}
+
+/* --- основная часть --- */
+.work__body {
+  position: relative;
+  background: var(--color-orange);
+}
+
+/* Паттерн-колонка 690px на всю высоту блока */
+.work__body::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pattern-w);
+
+  background-color: var(--color-white);
+  background-image: var(--pattern-img);
+  /* сдвиг на высоту наложения — чтобы узор продолжил блок выше без шва */
+  background-position: left calc(-1 * var(--overlap));
+  background-size: var(--pattern-size);
+  background-repeat: repeat;
+}
+
+/* весь контент — над паттерном */
+.work__body > * {
+  position: relative;
+}
+
+.work__top {
+  display: flex;
+}
+
+.work__intro {
+  flex: none;
+  width: var(--pattern-w);
+}
+
+.work__intro p {
+  max-width: 250px;
+  margin: 28px 55px 0 auto;
+  font-weight: 500;
+}
+
+.work__main {
+  flex: 1;
+  min-width: 0;
+  padding: 40px var(--gutter) 60px 0;
+  color: var(--color-white);
+  text-align: right; /* в макете заголовок прижат к правому краю контейнера */
+}
+
+/* Галерея заезжает на паттерн-колонку, поэтому она на всю ширину секции */
+.work__gallery {
+  display: grid;
+  min-height: 1000px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-auto-rows: 300px;
+  gap: 16px;
+}
+
+.work__gallery-item {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e9ddcd;
+}
+
+.work__gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work__cta {
+  padding: 46px var(--gutter) 90px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   ADAPTIVE
+   ========================================================================== */
+@media (max-width: 1280px) {
+  :root {
+    --pattern-w: 46vw;
+    --strip-w: 30vw;
+    --hero-h: 720px;
+  }
+
+  h1 {
+    font-size: 56px;
+  }
+
+  h2 {
+    font-size: 96px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --overlap: 0px;
+    --hero-h: auto;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  h2 {
+    font-size: 56px;
+  }
+
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero__text {
+    max-width: none;
+  }
+
+  .hero__logo {
+    margin-bottom: 80px;
+  }
+
+  /* наложения нет — полоса становится обычным рядом */
+  .work__strip {
+    flex-direction: column;
+    height: auto;
+    margin-top: 0;
+    padding: 24px var(--gutter) 0;
+    background: var(--color-orange);
+  }
+
+  .work__strip-pattern {
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: none;
+  }
+
+  .work__social {
+    flex-direction: row;
+    /* на мобилке полоса оранжевая, а не белая — иначе иконки сливаются */
+    color: var(--color-white);
+  }
+
+  .work__phone {
+    padding: 14px 0 0;
+  }
+
+  /* паттерн уходит в полупрозрачный фон всей секции */
+  .work__body {
+    padding: 24px var(--gutter) 40px;
+  }
+
+  .work__body::before {
+    width: 100%;
+    opacity: 0.3;
+  }
+
+  .work__top {
+    display: block;
+  }
+
+  .work__intro {
+    width: auto;
+  }
+
+  .work__intro p {
+    max-width: none;
+    margin: 0 0 24px;
+  }
+
+  .work__main {
+    padding: 0;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .work__gallery {
+    /* flex-wrap: wrap;
+    padding: 0; */
+  }
+
+  .work__gallery-item {
+    /* flex: 1 1 calc(50% - 8px); */
+  }
+
+  .work__cta {
+    padding: 32px 0 0;
+  }
+}
+
+.section-3 {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  min-height: 840px;
+}
+.left-side {
+  width: 100%;
+  padding: 50px;
+  .content {
+    max-width: 508px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+.right-side {
+  position: relative;
+  width: 100%;
+  max-width: 689px;
+  background: white;
+  padding: 50px 0;
+  img {
+    width: auto;
+    height: 740px;
+    object-fit: cover;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    transform: translateX(-50%);
+  }
+}
+
+.contact-us {
+  min-height: 400px;
+  background: #fff;
+  padding: 50px;
+}
